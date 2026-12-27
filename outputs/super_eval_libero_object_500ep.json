@@ -1,0 +1,106 @@
+{
+  "suite": "libero_object",
+  "checkpoint": "./checkpoints/libero_object_lego_12m_best.pt",
+  "epoch": 20,
+  "params_m": 12.161,
+  "chunk_latency_ms": 27.47,
+  "infer_vram_mb": 125.1,
+  "train_peak_vram_mb": 1607.8,
+  "total_wins": 498,
+  "total_trials": 500,
+  "overall_sr": 99.6,
+  "eval_wall_sec": 695.9,
+  "complete": true,
+  "tasks": [
+    {
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+      "language": "pick up the alphabet soup and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 133.86
+    },
+    {
+      "task_id": 1,
+      "task_name": "pick_up_the_cream_cheese_and_place_it_in_the_basket",
+      "language": "pick up the cream cheese and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 128.1
+    },
+    {
+      "task_id": 2,
+      "task_name": "pick_up_the_salad_dressing_and_place_it_in_the_basket",
+      "language": "pick up the salad dressing and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 113.36
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+      "language": "pick up the bbq sauce and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 127.64
+    },
+    {
+      "task_id": 4,
+      "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+      "language": "pick up the ketchup and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 135.74
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+      "language": "pick up the tomato sauce and place it in the basket",
+      "wins": 49,
+      "trials": 50,
+      "success_rate": 98.0,
+      "avg_win_steps": 121.0
+    },
+    {
+      "task_id": 6,
+      "task_name": "pick_up_the_butter_and_place_it_in_the_basket",
+      "language": "pick up the butter and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 145.5
+    },
+    {
+      "task_id": 7,
+      "task_name": "pick_up_the_milk_and_place_it_in_the_basket",
+      "language": "pick up the milk and place it in the basket",
+      "wins": 49,
+      "trials": 50,
+      "success_rate": 98.0,
+      "avg_win_steps": 143.6734693877551
+    },
+    {
+      "task_id": 8,
+      "task_name": "pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+      "language": "pick up the chocolate pudding and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 145.94
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick_up_the_orange_juice_and_place_it_in_the_basket",
+      "language": "pick up the orange juice and place it in the basket",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 123.44
+    }
+  ]
+}

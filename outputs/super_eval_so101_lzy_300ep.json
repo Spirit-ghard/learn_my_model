@@ -1,0 +1,43 @@
+{
+  "benchmark": "SO101-SpellLZY",
+  "checkpoint": "./checkpoints/lzy_v4_lego_12m_best.pt",
+  "params_m": 12.17,
+  "total_wins": 259,
+  "total_trials": 300,
+  "overall_sr": 86.33,
+  "regimes": {
+    "random": {
+      "mode": "Random Placement",
+      "perturb_at": null,
+      "wins": 87,
+      "trials": 100,
+      "success_rate": 87.0,
+      "triggered": 0,
+      "recovered": 0,
+      "recovery_rate": 87.0,
+      "avg_win_steps": 164.5
+    },
+    "mid_perturb": {
+      "mode": "Mid-Task Perturb (at=2)",
+      "perturb_at": 2,
+      "wins": 90,
+      "trials": 100,
+      "success_rate": 90.0,
+      "triggered": 97,
+      "recovered": 90,
+      "recovery_rate": 92.78,
+      "avg_win_steps": 217.4
+    },
+    "post_perturb": {
+      "mode": "Post-Done Perturb (at=3)",
+      "perturb_at": 3,
+      "wins": 82,
+      "trials": 100,
+      "success_rate": 82.0,
+      "triggered": 84,
+      "recovered": 82,
+      "recovery_rate": 97.62,
+      "avg_win_steps": 215.4
+    }
+  }
+}

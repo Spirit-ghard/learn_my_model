@@ -1,0 +1,25 @@
+# Core deep learning & modular policy bricks (install PyTorch matching your CUDA first!)
+# Recommended PyTorch: pip install torch>=2.5 torchvision>=0.20 (verified on torch==2.10.0+cu128)
+timm>=1.0.15
+diffusers>=0.32.0
+einops>=0.8.0
+
+# MuJoCo simulation & SO101-SpellLZY studio environment
+mujoco==3.3.7
+gymnasium>=1.0.0
+huggingface-hub>=0.26.0
+pyarrow>=18.0.0
+av>=14.0.0
+pillow>=10.0.0
+numpy>=1.26.0
+scipy>=1.13.0
+imageio>=2.35.0
+matplotlib>=3.9.0
+h5py>=3.11.0
+
+# LIBERO 40-task official benchmark (installed via LeRobot / hf-libero)
+# Install with: pip install "hf-libero==0.1.6" "lerobot>=0.5.0" robosuite==1.4.0 bddl==1.0.1
+hf-libero==0.1.6
+lerobot>=0.5.0
+robosuite==1.4.0
+bddl==1.0.1

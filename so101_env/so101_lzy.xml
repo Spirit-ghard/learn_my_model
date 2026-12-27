@@ -1,0 +1,109 @@
+<mujoco model="so101_lzy_studio">
+  <statistic center="0.24 0 0.06" extent="0.55"/>
+
+  <visual>
+    <headlight diffuse="0.22 0.22 0.24" ambient="0.18 0.19 0.20" specular="0.06 0.06 0.07"/>
+    <rgba haze="0.16 0.18 0.21 1"/>
+    <global azimuth="150" elevation="-25" offwidth="1280" offheight="960"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <map force="0.1" zfar="30" shadowclip="1.2"/>
+  </visual>
+
+  <custom>
+    <text name="instruction" data="Arrange the letter blocks to spell L Z Y."/>
+  </custom>
+
+  <asset>
+    <!-- 高级深炭灰摄影棚渐变背景 -->
+    <texture type="skybox" builtin="gradient" rgb1="0.22 0.24 0.28" rgb2="0.10 0.11 0.13" width="512" height="2048"/>
+
+    <!-- 柔和磨砂实验室白桌纹理 -->
+    <texture name="tex_table" type="2d" file="assets_lzy/studio_table.png"/>
+    <material name="mat_table" texture="tex_table" texrepeat="1 1" specular="0.12" shininess="0.25" reflectance="0.035"/>
+    <material name="mat_table_edge" rgba="0.16 0.17 0.19 1" specular="0.25" shininess="0.4"/>
+    <material name="mat_rail" rgba="0.11 0.12 0.14 1" specular="0.45" shininess="0.65" reflectance="0.08"/>
+    <material name="mat_metal_trim" rgba="0.55 0.57 0.60 1" specular="0.7" shininess="0.8"/>
+    <material name="mat_floor" rgba="0.12 0.13 0.15 1"/>
+
+    <!-- 精雕倒角 3D 字母网格 -->
+    <mesh name="mesh_L" file="assets_lzy/letter_L.obj"/>
+    <mesh name="mesh_Z" file="assets_lzy/letter_Z.obj"/>
+    <mesh name="mesh_Y" file="assets_lzy/letter_Y.obj"/>
+
+    <!-- 孙同学同款高级哑光 3D 打印彩色材质（微高光凸显 45° 倒角棱线） -->
+    <material name="mat_L" rgba="0.06 0.30 0.90 1" specular="0.40" shininess="0.50" reflectance="0.03"/>
+    <material name="mat_Z" rgba="0.13 0.63 0.34 1" specular="0.45" shininess="0.55" reflectance="0.04"/>
+    <material name="mat_Y" rgba="0.84 0.19 0.21 1" specular="0.45" shininess="0.55" reflectance="0.04"/>
+  </asset>
+
+  <default>
+    <!-- 视觉精致倒角网格：不参与物理碰撞 -->
+    <default class="letter_vis">
+      <geom type="mesh" contype="0" conaffinity="0" group="0"/>
+    </default>
+    <!-- 精确凹形物理碰撞体：完全隐身(alpha=0)，保证夹爪可深入字母空隙 -->
+    <default class="letter_col">
+      <geom type="box" rgba="0 0 0 0" condim="4" friction="1.8 0.05 0.005" solref="0.006 1" density="450" group="3"/>
+    </default>
+    <default class="decor">
+      <geom type="box" contype="0" conaffinity="0"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- 摄影棚三点布光：主光(左前上方柔影) + 补光(右侧冷光) + 轮廓背光(勾勒倒角高光) -->
+    <light name="key_light" pos="0.32 0.35 1.15" dir="-0.10 -0.25 -1" directional="false" cutoff="55" exponent="6" diffuse="0.58 0.58 0.57" specular="0.38 0.38 0.38" castshadow="true"/>
+    <light name="fill_light" pos="0.15 -0.55 0.85" dir="0.05 0.45 -1" directional="false" cutoff="65" exponent="4" diffuse="0.32 0.34 0.38" specular="0.18 0.18 0.20" castshadow="false"/>
+    <light name="rim_light" pos="0.65 0.0 0.55" dir="-0.75 0.0 -0.65" directional="false" cutoff="50" exponent="5" diffuse="0.26 0.27 0.28" specular="0.40 0.40 0.42" castshadow="false"/>
+
+    <!-- 实验室主工作台：磨砂白桌面 + 深炭黑铝合金包边 -->
+    <geom name="table" type="box" size="0.34 0.40 0.015" pos="0.22 0 -0.015" material="mat_table"/>
+    <geom class="decor" size="0.348 0.408 0.0145" pos="0.22 0 -0.016" material="mat_table_edge"/>
+
+    <!-- 类似 INTACT-Zero 底部的工业黑阳极氧化铝型材机械臂安装导轨 -->
+    <geom name="mount_rail" type="box" size="0.055 0.34 0.006" pos="0.0 0 0.006" material="mat_rail"/>
+    <geom class="decor" size="0.003 0.335 0.0062" pos="0.048 0 0.006" material="mat_metal_trim"/>
+    <geom class="decor" size="0.003 0.335 0.0062" pos="-0.048 0 0.006" material="mat_metal_trim"/>
+
+    <geom name="floor" type="plane" size="2.0 2.0 0.05" pos="0 0 -0.75" material="mat_floor"/>
+
+    <!-- 机械臂安装在黑色铝型材导轨表面 -->
+    <site name="so101_mount" pos="0 0 0.012"/>
+
+    <!-- 纤薄 3D 倒角字母 L (6.2mm 厚，视觉网格 + 精确凹形碰撞体) -->
+    <body name="letter_L" pos="0.265 0.072 0.00375">
+      <freejoint/>
+      <geom class="letter_vis" mesh="mesh_L" material="mat_L"/>
+      <geom class="letter_col" pos="0.000 0.01720 0" size="0.03100 0.00380 0.00375"/>
+      <geom class="letter_col" pos="-0.02720 -0.00380 0" size="0.00380 0.01720 0.00375"/>
+    </body>
+
+    <!-- 纤薄 3D 倒角字母 Z (6.2mm 厚) -->
+    <body name="letter_Z" pos="0.265 0.000 0.00375">
+      <freejoint/>
+      <geom class="letter_vis" mesh="mesh_Z" material="mat_Z"/>
+      <geom class="letter_col" pos="0.02720 0.000 0" size="0.00380 0.02100 0.00375"/>
+      <geom class="letter_col" pos="-0.02720 0.000 0" size="0.00380 0.02100 0.00375"/>
+      <geom class="letter_col" pos="0.000 0.000 0" euler="0 0 -32.31" size="0.03018 0.00380 0.00375"/>
+    </body>
+
+    <!-- 纤薄 3D 倒角字母 Y (6.2mm 厚) -->
+    <body name="letter_Y" pos="0.265 -0.072 0.00375">
+      <freejoint/>
+      <geom class="letter_vis" mesh="mesh_Y" material="mat_Y"/>
+      <geom class="letter_col" pos="-0.01750 0.000 0" size="0.01350 0.00380 0.00375"/>
+      <geom class="letter_col" pos="0.01350 0.01240 0" euler="0 0 26.17" size="0.01950 0.00380 0.00375"/>
+      <geom class="letter_col" pos="0.01350 -0.01240 0" euler="0 0 -26.17" size="0.01950 0.00380 0.00375"/>
+    </body>
+
+    <!-- 相机机位 -->
+    <!-- 1. INTACT-Zero 同款工作室后上方斜俯视展示视角（用于 Demo 录制） -->
+    <camera name="overview" pos="-0.06 0.0 0.42" xyaxes="0 -1 0 0.78 0 0.625" fovy="52"/>
+    <!-- 2. 零遮挡策略主视角：从机械臂对面高空斜俯视整个桌面工作区，L/Z/Y 全程 0 遮挡且放大 2.5x！ -->
+    <camera name="front_policy" pos="0.49 0.0 0.34" xyaxes="0 1 0 -0.78 0 0.625" fovy="46"/>
+    <!-- 3. 电影级低角度近景特写（凸显 7.5mm 纤薄厚度与 45° 倒角高光） -->
+    <camera name="closeup" pos="0.14 -0.145 0.095" xyaxes="0.72 -0.69 0 0.30 0.31 0.90" fovy="40"/>
+    <!-- 4. 侧上方展示视角 -->
+    <camera name="side_studio" pos="0.14 -0.34 0.25" xyaxes="0.93 0.37 0 -0.22 0.56 0.80" fovy="46"/>
+  </worldbody>
+</mujoco>

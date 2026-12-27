@@ -1,0 +1,106 @@
+{
+  "suite": "libero_goal",
+  "checkpoint": "./checkpoints/libero_goal_lego_12m_best.pt",
+  "epoch": 20,
+  "params_m": 12.161,
+  "chunk_latency_ms": 27.69,
+  "infer_vram_mb": 125.1,
+  "train_peak_vram_mb": 1609.5,
+  "total_wins": 478,
+  "total_trials": 500,
+  "overall_sr": 95.6,
+  "eval_wall_sec": 654.7,
+  "complete": true,
+  "tasks": [
+    {
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet",
+      "language": "open the middle drawer of the cabinet",
+      "wins": 47,
+      "trials": 50,
+      "success_rate": 94.0,
+      "avg_win_steps": 126.70212765957447
+    },
+    {
+      "task_id": 1,
+      "task_name": "put_the_bowl_on_the_stove",
+      "language": "put the bowl on the stove",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 87.14
+    },
+    {
+      "task_id": 2,
+      "task_name": "put_the_wine_bottle_on_top_of_the_cabinet",
+      "language": "put the wine bottle on top of the cabinet",
+      "wins": 48,
+      "trials": 50,
+      "success_rate": 96.0,
+      "avg_win_steps": 92.08333333333333
+    },
+    {
+      "task_id": 3,
+      "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+      "language": "open the top drawer and put the bowl inside",
+      "wins": 43,
+      "trials": 50,
+      "success_rate": 86.0,
+      "avg_win_steps": 183.48837209302326
+    },
+    {
+      "task_id": 4,
+      "task_name": "put_the_bowl_on_top_of_the_cabinet",
+      "language": "put the bowl on top of the cabinet",
+      "wins": 49,
+      "trials": 50,
+      "success_rate": 98.0,
+      "avg_win_steps": 86.12244897959184
+    },
+    {
+      "task_id": 5,
+      "task_name": "push_the_plate_to_the_front_of_the_stove",
+      "language": "push the plate to the front of the stove",
+      "wins": 47,
+      "trials": 50,
+      "success_rate": 94.0,
+      "avg_win_steps": 134.27659574468086
+    },
+    {
+      "task_id": 6,
+      "task_name": "put_the_cream_cheese_in_the_bowl",
+      "language": "put the cream cheese in the bowl",
+      "wins": 48,
+      "trials": 50,
+      "success_rate": 96.0,
+      "avg_win_steps": 95.375
+    },
+    {
+      "task_id": 7,
+      "task_name": "turn_on_the_stove",
+      "language": "turn on the stove",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 74.72
+    },
+    {
+      "task_id": 8,
+      "task_name": "put_the_bowl_on_the_plate",
+      "language": "put the bowl on the plate",
+      "wins": 49,
+      "trials": 50,
+      "success_rate": 98.0,
+      "avg_win_steps": 74.6734693877551
+    },
+    {
+      "task_id": 9,
+      "task_name": "put_the_wine_bottle_on_the_rack",
+      "language": "put the wine bottle on the rack",
+      "wins": 47,
+      "trials": 50,
+      "success_rate": 94.0,
+      "avg_win_steps": 141.6595744680851
+    }
+  ]
+}

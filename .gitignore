@@ -1,0 +1,20 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large regenerable datasets & caches (rebuilt by download_assets.py / collect_lzy_demos.py / prepare_libero_suite.py)
+data/
+so101_env/.cache/
+*.npz
+*.npy
+
+# Single file > GitHub 100MB hard limit (uploaded to GitHub Release v1.0.0 instead)
+checkpoints/lzy_v3_rollflow_best.pt
+
+# Temporary logs & OS files
+outputs/logs/*.log
+.DS_Store
+Thumbs.db
+*.swp

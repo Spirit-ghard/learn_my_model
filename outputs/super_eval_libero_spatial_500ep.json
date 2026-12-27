@@ -1,0 +1,106 @@
+{
+  "suite": "libero_spatial",
+  "checkpoint": "./checkpoints/libero_spatial_lego_12m_best.pt",
+  "epoch": 8,
+  "params_m": 12.161,
+  "chunk_latency_ms": 28.14,
+  "infer_vram_mb": 125.1,
+  "train_peak_vram_mb": 1562.2,
+  "total_wins": 491,
+  "total_trials": 500,
+  "overall_sr": 98.2,
+  "eval_wall_sec": 704.5,
+  "complete": true,
+  "tasks": [
+    {
+      "task_id": 0,
+      "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 76.74
+    },
+    {
+      "task_id": 1,
+      "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "wins": 48,
+      "trials": 50,
+      "success_rate": 96.0,
+      "avg_win_steps": 101.89583333333333
+    },
+    {
+      "task_id": 2,
+      "task_name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 93.32
+    },
+    {
+      "task_id": 3,
+      "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+      "language": "pick up the black bowl on the cookie box and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 81.0
+    },
+    {
+      "task_id": 4,
+      "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+      "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "wins": 49,
+      "trials": 50,
+      "success_rate": 98.0,
+      "avg_win_steps": 129.12244897959184
+    },
+    {
+      "task_id": 5,
+      "task_name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+      "language": "pick up the black bowl on the ramekin and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 87.36
+    },
+    {
+      "task_id": 6,
+      "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+      "language": "pick up the black bowl next to the cookie box and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 102.8
+    },
+    {
+      "task_id": 7,
+      "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+      "language": "pick up the black bowl on the stove and place it on the plate",
+      "wins": 44,
+      "trials": 50,
+      "success_rate": 88.0,
+      "avg_win_steps": 113.43181818181819
+    },
+    {
+      "task_id": 8,
+      "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+      "language": "pick up the black bowl next to the plate and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 93.18
+    },
+    {
+      "task_id": 9,
+      "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+      "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "wins": 50,
+      "trials": 50,
+      "success_rate": 100.0,
+      "avg_win_steps": 115.72
+    }
+  ]
+}
